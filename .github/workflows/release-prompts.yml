@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - 'prompt-hub/**'
+      - 'vendor/VendorThinkingCatalog.json'
+      - '.github/workflows/release-prompts.yml'
   workflow_dispatch:
 
 jobs:
@@ -27,6 +29,11 @@ jobs:
       - name: Build Package
         run: python3 prompt-hub/build_package.py
 
+      - name: Validate and stage vendor thinking catalog
+        run: |
+          python3 -m json.tool vendor/VendorThinkingCatalog.json > /dev/null
+          cp vendor/VendorThinkingCatalog.json vendorthinkingcatalog.json
+
       - name: Get timestamp
         id: timestamp
         run: echo "TS=$(date +'%Y.%m.%d.%H%M')" >> $GITHUB_OUTPUT
@@ -36,7 +43,10 @@ jobs:
         with:
           tag_name: "v${{ steps.timestamp.outputs.TS }}"
           name: "Prompt Package Update ${{ steps.timestamp.outputs.TS }}"
-          files: prompt-package.json
+          fail_on_unmatched_files: true
+          files: |
+            prompt-package.json
+            vendorthinkingcatalog.json
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
