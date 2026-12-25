@@ -1,0 +1,215 @@
+{
+  "presets": {
+    "effort.off": {"mode": "off", "expression": "reasoning.effort=\"none\""},
+    "effort.minimal": {"mode": "minimal", "expression": "reasoning.effort=\"minimal\""},
+    "effort.low": {"mode": "low", "expression": "reasoning.effort=\"low\""},
+    "effort.medium": {"mode": "medium", "expression": "reasoning.effort=\"medium\""},
+    "effort.high": {"mode": "high", "expression": "reasoning.effort=\"high\""},
+    "effort.xhigh": {"mode": "xhigh", "expression": "reasoning.effort=\"xhigh\""},
+    "effort.max": {"mode": "max", "expression": "reasoning.effort=\"max\""},
+    "aliyun.off": {
+      "mode": "off",
+      "expression": "enable_thinking=false",
+      "aliases": [""]
+    },
+    "aliyun.on": {"mode": "on", "expression": "enable_thinking=true"},
+    "glm.off": {"mode": "off", "expression": "thinking.type=\"disabled\""},
+    "glm.on": {"mode": "on", "expression": "thinking.type=\"enabled\""},
+    "mimo.on": {
+      "mode": "on",
+      "expression": "reasoning.effort=\"high\"",
+      "aliases": [
+        "reasoning.effort=\"minimal\"",
+        "reasoning.effort=\"low\"",
+        "reasoning.effort=\"medium\"",
+        "reasoning.effort=\"xhigh\"",
+        "reasoning.effort=\"max\"",
+        "reasoning.effort=\"ultra\""
+      ]
+    },
+    "minimax.off": {
+      "mode": "off",
+      "expression": "reasoning.effort=\"none\"",
+      "aliases": ["thinking.type=\"disabled\""]
+    },
+    "minimax.on": {"mode": "on", "expression": "thinking.type=\"adaptive\""},
+    "gemini.off": {"mode": "off", "expression": "generationConfig.thinkingConfig.thinkingBudget=0"},
+    "gemini.minimal": {
+      "mode": "minimal",
+      "expression": "generationConfig.thinkingConfig.thinkingLevel=\"MINIMAL\"",
+      "aliases": ["generationConfig.thinkingConfig.thinkingLevel=\"minimal\""]
+    },
+    "gemini.low": {
+      "mode": "low",
+      "expression": "generationConfig.thinkingConfig.thinkingLevel=\"LOW\"",
+      "aliases": ["generationConfig.thinkingConfig.thinkingLevel=\"low\""]
+    },
+    "gemini.medium": {
+      "mode": "medium",
+      "expression": "generationConfig.thinkingConfig.thinkingLevel=\"MEDIUM\"",
+      "aliases": ["generationConfig.thinkingConfig.thinkingLevel=\"medium\""]
+    },
+    "gemini.high": {
+      "mode": "high",
+      "expression": "generationConfig.thinkingConfig.thinkingLevel=\"HIGH\"",
+      "aliases": ["generationConfig.thinkingConfig.thinkingLevel=\"high\""]
+    }
+  },
+  "providers": {
+    "appleSpeech": {},
+    "deepSeek": {
+      "groups": [
+        {
+          "models": [
+            "deepseek-chat",
+            "deepseek-reasoner",
+            "deepseek-v4-flash",
+            "deepseek-v4-pro",
+            "deepseek-v4.1-flash",
+            "deepseek-flash"
+          ],
+          "options": ["effort.off", "effort.low", "effort.high", "effort.max"]
+        }
+      ]
+    },
+    "aliyun": {
+      "defaultKey": "aliyunDefault",
+      "groups": [
+        {
+          "models": [
+            "qwen-plus",
+            "qwen-plus-latest",
+            "qwen-turbo",
+            "qwen-turbo-latest",
+            "qwen-flash",
+            "qwen3.5-turbo",
+            "qwen3.5-plus",
+            "qwen3.5-flash",
+            "qwen3.6-plus",
+            "qwen3.6-flash",
+            "qwen3.7-max",
+            "qwen3.7-plus",
+            "qwen3.7-flash",
+            "qwen3.8-max",
+            "qwen3.8-flash",
+            "qwen4-max"
+          ],
+          "options": ["aliyun.off", "aliyun.on"]
+        }
+      ]
+    },
+    "glm": {
+      "groups": [
+        {
+          "models": [
+            "glm-4.5",
+            "glm-4.5-air",
+            "glm-4.5-flash",
+            "glm-4.6",
+            "glm-4.7",
+            "glm-4.7-flash",
+            "glm-5",
+            "glm-5.1",
+            "glm-5.2"
+          ],
+          "options": ["glm.off", "glm.on"]
+        }
+      ]
+    },
+    "mimo": {
+      "groups": [
+        {
+          "models": [
+            "mimo-v2-pro",
+            "mimo-v2-omni",
+            "mimo-v2.5",
+            "mimo-v2.5-pro",
+            "mimo-v2.6-flash",
+            "mimo-v2.6-pro",
+            "mimo-v2.6-pro-ultraspeed"
+          ],
+          "options": ["effort.off", "mimo.on"]
+        }
+      ]
+    },
+    "minimax": {
+      "groups": [
+        {
+          "models": ["minimax-m3"],
+          "options": ["minimax.off", "minimax.on"]
+        },
+        {
+          "models": ["minimax-m3.1-flash", "minimax-m4", "minimax-m4-highspeed"],
+          "options": ["effort.low", "effort.medium", "effort.high", "effort.xhigh", "effort.max"]
+        }
+      ]
+    },
+    "gemini": {
+      "groups": [
+        {
+          "models": ["gemini-2.5-flash", "gemini-2.5-flash-lite"],
+          "options": ["gemini.off"]
+        },
+        {
+          "models": ["gemini-3-flash-preview", "gemini-3.1-flash-lite", "gemini-3.1-flash-lite-preview", "gemini-3.5-flash-lite"],
+          "options": ["gemini.minimal", "gemini.low", "gemini.medium", "gemini.high"]
+        },
+        {
+          "models": ["gemini-3-pro-preview"],
+          "options": ["gemini.low", "gemini.high"]
+        },
+        {
+          "models": ["gemini-3.1-pro-preview", "gemini-3.5-flash", "gemini-3.8-flash"],
+          "options": ["gemini.low", "gemini.medium", "gemini.high"]
+        }
+      ]
+    },
+    "openAI": {
+      "groups": [
+        {
+          "models": ["o3", "o3-mini", "o4-mini"],
+          "options": ["effort.low", "effort.medium", "effort.high"]
+        },
+        {
+          "models": ["gpt-5", "gpt-5-mini", "gpt-5-nano"],
+          "options": ["effort.minimal", "effort.low", "effort.medium", "effort.high"]
+        },
+        {
+          "models": ["gpt-5.1"],
+          "options": ["effort.off", "effort.low", "effort.medium", "effort.high"]
+        },
+        {
+          "models": ["gpt-5.2", "gpt-5.4", "gpt-5.4-mini", "gpt-5.4-nano", "gpt-5.5"],
+          "options": ["effort.off", "effort.low", "effort.medium", "effort.high", "effort.xhigh"]
+        },
+        {
+          "models": ["gpt-6-astra", "gpt-6.2-astra", "gpt-6.3-astra", "gpt-6.1-sol", "gpt-6.2-sol"],
+          "options": ["effort.low", "effort.medium", "effort.high", "effort.xhigh", "effort.max"]
+        },
+        {
+          "models": ["gpt-6-sol", "gpt-6.1-terra", "gpt-6-luna"],
+          "options": ["effort.off", "effort.low", "effort.medium", "effort.high", "effort.xhigh", "effort.max"]
+        }
+      ]
+    },
+    "openAIResponses": {
+      "groupsFrom": "openAI",
+      "examples": [
+        "reasoning.effort=\"none\"",
+        "reasoning.effort=\"low\"",
+        "reasoning.effort=\"medium\"",
+        "reasoning.effort=\"high\""
+      ]
+    },
+    "openAIChat": {
+      "examples": [
+        "enable_thinking=false",
+        "enable_thinking=true",
+        "thinking.type=\"disabled\"",
+        "thinking.type=\"enabled\"",
+        "reasoning_effort=\"low\"",
+        "reasoning_effort=\"high\""
+      ]
+    }
+  }
+}

@@ -70,6 +70,20 @@ def generate_package():
         # Model information comes from frontmatter, never from the file path.
         model = metadata.get("model", "General")
 
+        # A built-in UUID determines its category even in older files without type.
+        built_in_types = {
+            "7864f1dc-0987-4321-a1b2-c3d4e5f60001": "dictation",
+            "7864f1dc-0987-4321-a1b2-c3d4e5f60002": "dictation",
+            "7864f1dc-0987-4321-a1b2-c3d4e5f60003": "dailySummary",
+            "7864f1dc-0987-4321-a1b2-c3d4e5f60004": "rewriteInstruction",
+        }
+        built_in_type = built_in_types.get(prompt_id.strip().lower())
+        prompt_type = metadata.get("type", built_in_type or "dictation")
+        if prompt_type not in {"dictation", "rewriteInstruction", "dailySummary"}:
+            raise ValueError(f"Unsupported prompt type {prompt_type!r} in {filepath}")
+        if built_in_type and prompt_type != built_in_type:
+            raise ValueError(f"Prompt type does not match the built-in UUID in {filepath}")
+
         # Add version if present (useful for tracking updates)
         version = metadata.get("version", "1.0")
 
@@ -78,6 +92,7 @@ def generate_package():
             "name": name,
             "model": model,
             "version": version,
+            "type": prompt_type,
             "content": content
         })
 
